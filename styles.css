@@ -1,0 +1,341 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.tap-hint {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Card Container */
+.card-container {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1.75 / 1;
+    perspective: 1500px;
+    cursor: pointer;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-container.flipped .card {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 30%, #0f3460 60%, #1a1a2e 100%);
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.15),
+        inset 0 0 80px rgba(99, 102, 241, 0.1);
+}
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+/* Wave Pattern */
+.wave-pattern {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0.4;
+}
+
+.wave-front {
+    left: -20%;
+    top: 0;
+}
+
+.wave-front svg {
+    width: 80%;
+    height: 100%;
+}
+
+.wave-back {
+    right: -10%;
+    top: 0;
+}
+
+.wave-back svg {
+    width: 70%;
+    height: 100%;
+    position: absolute;
+    right: 0;
+}
+
+/* Card Content */
+.card-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.front-content {
+    justify-content: space-between;
+}
+
+.front-content .info-section {
+    text-align: right;
+    padding-right: 10px;
+}
+
+.name {
+    font-size: clamp(16px, 5vw, 22px);
+    font-weight: 700;
+    background: linear-gradient(90deg, #ffffff 0%, #a5b4fc 50%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 10px rgba(165, 180, 252, 0.3));
+}
+
+.title {
+    font-size: clamp(12px, 3.5vw, 15px);
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+}
+
+.contact-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+    padding-right: 10px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: clamp(12px, 3.5vw, 14px);
+    font-weight: 400;
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover, .contact-item:active {
+    color: #64b5f6;
+    transform: translateX(-5px);
+}
+
+.icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Back Content */
+.back-content {
+    justify-content: space-between;
+}
+
+.arrow-icon {
+    width: 50px;
+    height: 50px;
+    color: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+.arrow-icon:hover {
+    transform: scale(1.1);
+}
+
+.arrow-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.back-name {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+}
+
+.back-name h2 {
+    font-size: clamp(20px, 6vw, 28px);
+    font-weight: 700;
+    background: linear-gradient(90deg, #ffffff 0%, #a5b4fc 50%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 3px;
+    filter: drop-shadow(0 2px 10px rgba(165, 180, 252, 0.3));
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.action-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+.action-btn:hover, .action-btn:active {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.whatsapp-btn:hover, .whatsapp-btn:active {
+    border-color: #25D366;
+    color: #25D366;
+}
+
+.email-btn:hover, .email-btn:active {
+    border-color: #64b5f6;
+    color: #64b5f6;
+}
+
+.save-btn:hover, .save-btn:active {
+    border-color: #ffd54f;
+    color: #ffd54f;
+}
+
+/* Wave Animation Keyframes */
+@keyframes waveMove {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+.wave-lines, .wave-lines-back {
+    animation: waveMove 8s ease-in-out infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 400px) {
+    .card-container {
+        max-width: 320px;
+    }
+    
+    .card-content {
+        padding: 18px;
+    }
+    
+    .action-btn {
+        padding: 12px 18px;
+    }
+}
+
+@media (max-height: 700px) {
+    .container {
+        gap: 20px;
+    }
+    
+    .action-btn {
+        padding: 12px 18px;
+    }
+}
+
+/* Touch feedback */
+@media (hover: none) {
+    .contact-item:active {
+        transform: scale(0.98);
+    }
+    
+    .action-btn:active {
+        transform: scale(0.95);
+    }
+}
+
+/* Safe area for notched phones */
+@supports (padding: max(0px)) {
+    body {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+        padding-top: max(20px, env(safe-area-inset-top));
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+}
